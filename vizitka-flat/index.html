@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ахмерова Виктория — сайт-визитка</title>
+<meta name="description" content="Сайт-визитка студентки ГУАП: образовательная программа «Прикладной искусственный интеллект и наука о данных».">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{
+  --void:#05050f; --deep:#0e0b26; --violet:#8b5cf6; --blue:#4c8dff; --shard:#a9c8ff; --light:#f4f6ff; --muted:#b8bde0;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--sans);background:var(--void);color:var(--light);line-height:1.65}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 90px,#cfe0ff,transparent),radial-gradient(1px 1px at 200px 160px,#d9c9ff,transparent),radial-gradient(1px 1px at 60px 180px,#fff,transparent),radial-gradient(1.5px 1.5px at 170px 20px,#b9a4ff,transparent);background-size:240px 220px}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--shard)}
+:focus-visible{outline:3px solid var(--shard);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(5,5,15,.92);border-bottom:1px solid #2b2560}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.1rem;color:var(--light);text-decoration:none}
+.brand img{width:34px;height:34px}
+nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+nav ul a{display:block;padding:8px 12px;color:var(--light);text-decoration:none;border-radius:6px}
+nav ul a:hover{background:#1c1650;color:var(--shard)}
+
+.hero{padding:80px 0;background:radial-gradient(ellipse at 80% 25%,rgba(139,92,246,.45) 0,transparent 55%),radial-gradient(ellipse at 8% 85%,rgba(76,141,255,.35) 0,transparent 50%)}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,6.5vw,4.2rem);line-height:1.08;margin:0 0 18px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0 0 28px}
+.btn{display:inline-block;background:var(--shard);color:#0d1530;font-weight:600;padding:13px 26px;border-radius:999px;border:0;text-decoration:none;font-size:1rem;cursor:pointer}
+.btn:hover{background:#dbe8ff}
+.photo{position:relative;max-width:340px;margin:0 auto}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 68%;border-radius:16px;border:2px solid #3a3380}
+.net{position:absolute;right:-30px;bottom:-30px;width:150px;filter:drop-shadow(0 0 10px rgba(139,92,246,.8))}
+
+section{padding:72px 0}
+section h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 24px}
+section h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin:40px 0 12px}
+section h3:first-of-type{margin-top:0}
+.alt{background:rgba(14,11,38,.8)}
+.text{max-width:42em}
+.text p{margin:0 0 16px}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;margin:0;padding:0}
+.facts div{border-left:3px solid var(--violet);padding-left:14px}
+.facts dt{color:var(--shard);font-weight:600}
+.facts dd{margin:2px 0 0;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0 0 16px;padding:0}
+.chips li{border:1px solid #4b42a8;border-radius:999px;padding:6px 16px;background:rgba(139,92,246,.12)}
+.achievements{list-style:none;margin:0;padding:0;max-width:42em}
+.achievements li{border-left:3px solid var(--blue);padding:4px 0 4px 16px;margin-bottom:14px}
+.achievements b{display:block;font-weight:600}
+.achievements span{color:var(--muted);font-size:.95rem}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0;padding:0;list-style:none}
+.gallery figure{margin:0;border-radius:10px;overflow:hidden;background:var(--deep)}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:10px 14px;font-size:.95rem;color:var(--muted)}
+
+/* ВРЕМЕННАЯ подсветка мест, которые нужно заполнить. Перед сдачей удалите класс todo из тегов */
+.todo{background:rgba(255,224,138,.16);outline:1px dashed #ffe08a;color:#ffe9a8;border-radius:3px;padding:0 4px}
+
+form{display:grid;gap:16px;max-width:520px}
+label{display:grid;gap:6px;font-weight:600}
+input,textarea{font:inherit;padding:12px 14px;border-radius:8px;border:2px solid #3a3380;background:var(--void);color:var(--light)}
+textarea{min-height:130px;resize:vertical}
+input.invalid,textarea.invalid{border-color:#ff7f95}
+.err{color:#ff9fb0;font-weight:400;min-height:1.2em;font-size:.92rem}
+#status{font-weight:600;color:var(--shard);margin:0}
+
+footer{padding:36px 0;border-top:1px solid #2b2560;font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.foot p{margin:0 0 4px}
+.social{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+.social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--violet);text-decoration:none}
+.social a:hover{background:var(--violet)}
+.social span{font-size:.8rem;font-weight:700;color:var(--light)}
+
+
+.banner{margin:0 0 28px;border-radius:12px;overflow:hidden;background:var(--deep)}
+.banner img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 40%}
+.banner figcaption{padding:10px 14px;font-size:.95rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:0;padding:0;list-style:none}
+.cards li{background:rgba(5,5,15,.55);border:1px solid #3a3380;border-radius:12px;overflow:hidden}
+.cards img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+.cards div{padding:14px 16px 18px}
+.cards b{display:block;font-family:var(--serif);font-weight:400;font-size:1.2rem;margin-bottom:4px}
+.cards span{color:var(--muted);font-size:.95rem}
+.wide{max-width:42em}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.cards{grid-template-columns:1fr}.banner img{aspect-ratio:16/10}}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  nav{flex-direction:column;padding:8px 0}
+  nav ul{flex-wrap:wrap;justify-content:center}
+  .hero{padding:48px 0}
+  .hero-grid{grid-template-columns:1fr}
+  .photo{max-width:260px}
+  .gallery{grid-template-columns:1fr}
+  section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Главное меню">
+      <a class="brand" href="#home"><img src="logo.svg" alt="" width="34" height="34">Виктория Ахмерова</a>
+      <ul>
+        <li><a href="#home">Обо мне</a></li>
+        <li><a href="#program">Программа и навыки</a></li>
+        <li><a href="#mirakulum">Mirakulum</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ахмерова Виктория Сергеевна</h1>
+      <p class="lead">Студентка ГУАП. Осваиваю прикладной искусственный интеллект и науку о данных: учусь находить в данных закономерности и превращать их в полезные решения.</p>
+      <dl class="facts">
+        <div><dt>Группа</dt><dd>4614</dd></div>
+        <div><dt>Направление подготовки</dt><dd>09.03.03 «Прикладная информатика»</dd></div>
+        <div><dt>Образовательная программа</dt><dd>«Прикладной искусственный интеллект и наука о данных»</dd></div>
+      </dl>
+    </div>
+    <div class="photo">
+      <img src="photo.jpg" alt="Фото Виктории Ахмеровой" width="900" height="1200">
+      <svg class="net" viewBox="0 0 150 150" role="img" aria-label="Схема нейронной сети">
+        <g stroke="#8b5cf6" stroke-width="1.5" opacity=".9">
+          <path d="M20 30 L75 20 L130 40 M20 30 L55 85 L75 20 M130 40 L100 95 L55 85 M55 85 L40 130 L100 95 L120 130 M75 20 L100 95"/>
+        </g>
+        <g>
+          <circle cx="20" cy="30" r="6" fill="#a9c8ff"/><circle cx="75" cy="20" r="6" fill="#fff"/><circle cx="130" cy="40" r="6" fill="#4c8dff"/>
+          <circle cx="55" cy="85" r="6" fill="#c4b0ff"/><circle cx="100" cy="95" r="6" fill="#a9c8ff"/><circle cx="40" cy="130" r="5" fill="#fff"/><circle cx="120" cy="130" r="5" fill="#4c8dff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="program" class="alt">
+  <div class="wrap text">
+    <h2>Программа и планы</h2>
+
+    <h3>Как я понимаю образовательную программу</h3>
+    <p>Для меня эта программа прежде всего о том, как работать с искусственным интеллектом и использовать его осознанно. Сегодня ИИ встречается повсюду, но грамотно оценивать его ответы, формулировать чёткие требования и корректировать результат намного сложнее, чем кажется. Именно этому здесь учат.</p>
+    <p>Моя цель — стать не просто IT-специалистом, который пишет собственные программы, а человеком, умеющим обучать и направлять искусственный интеллект.</p>
+
+    <h3>Почему я выбрала эту программу</h3>
+    <p>Мне по-настоящему интересно разбираться в искусственном интеллекте и программировании. Это направление открывает большие возможности: и в профессии, и в создании собственных проектов, где идеи можно превращать в работающие приложения.</p>
+
+    <h3>Мои профессиональные планы</h3>
+    <p>В будущем я хочу попробовать создать собственного ассистента на основе искусственного интеллекта или разработать свою игру или приложение. Моя ближайшая цель — освоить программирование на уровне, который позволит довести такой проект от идеи до рабочей версии.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Навыки и достижения</h2>
+
+    <h3>Интересы и навыки в IT</h3>
+    <ul class="chips">
+      <li>Python: курс на 145 часов</li>
+      <li>Хочу освоить: другие языки программирования</li>
+      <li>Хочу освоить: разработку ИИ-ассистентов</li>
+    </ul>
+    <p class="text">Мой опыт в IT пока небольшой: в 2026 году я прошла курс «Умный код для Python» и знакома с основами языка. Зато у меня есть чёткое понимание, куда развиваться: я хочу углубить знание Python, познакомиться с другими языками программирования и со временем выйти на профессиональный уровень.</p>
+
+    <h3>Достижения и участие в мероприятиях</h3>
+    <ul class="achievements">
+      <li><b>Курс «Умный код для Python» (проект «Код будущего»)</b><span>2026 год. Начальный уровень, 145 академических часов, ООО «Цифровое образование». Сертификат № 029-IV-00114.</span></li>
+    </ul>
+    <p class="text">Это только начало моего пути в IT. В ближайшее время планирую участвовать в олимпиадах, хакатонах и конкурсах по программированию и искусственному интеллекту, а также проходить новые профильные курсы.</p>
+
+    <h3>Проекты и события</h3>
+    <ul class="gallery">
+      <li><figure><img src="certificate.jpg" alt="Сертификат о прохождении курса «Умный код для Python»" loading="lazy"><figcaption>Сертификат курса «Умный код для Python», 2026</figcaption></figure></li>
+      <li><figure><img src="event.jpg" alt="Групповое фото участников студенческого мероприятия" loading="lazy"><figcaption>Студенческое мероприятие в ГУАП</figcaption></figure></li>
+      <li><figure><img src="project3.svg" alt="Место для ещё одного фото" loading="lazy"><figcaption><span class="todo">[Подпись: что на фото]</span></figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section id="mirakulum" class="alt">
+  <div class="wrap">
+    <h2>Mirakulum: моя авторская вселенная</h2>
+    <figure class="banner"><img src="city.jpg" alt="Ночной город с огромным собором на берегу реки" loading="lazy"><figcaption>Один из городов вселенной (визуальный образ)</figcaption></figure>
+    <div class="text wide">
+      <p>Кроме программирования, я придумываю собственный мир. Mirakulum — это фэнтези на стыке боевика, триллера и драмы. Из него могут вырасти книга, мерч и, возможно, когда-нибудь игра или приложение.</p>
+      <p>В основе истории лежит божество Фанес, которое возникло из пустоты. Он создал свой мир, других богов, людей и магию, но погиб. Спустя множество лет Фанес переродился в обычном парне двадцати шести лет по имени Лориан Эхвельнт (Лори). Сам он об этом не знает.</p>
+      <p>Лори решает помочь шестнадцатилетней Беатрис, девушке с ангельскими крыльями из особой расы. Она ищет Избранного, который соединит в себе осколки души Фанеса и спасёт мир от конца. Дальше героев ждёт долгий путь с множеством испытаний.</p>
+    </div>
+
+    <h3>Главные герои</h3>
+    <ul class="cards">
+      <li><img src="lorian.jpg" alt="Визуальный образ Лориана Эхвельнта" loading="lazy"><div><b>Лориан Эхвельнт (Лори)</b><span>26 лет, рост 184 см, голубые глаза. Сначала носит длинные русые волосы, собранные в хвост, позже стрижётся коротко, а волосы становятся белыми. Перерождение Фанеса.</span></div></li>
+      <li><img src="beatris.jpg" alt="Визуальный образ Беатрис" loading="lazy"><div><b>Беатрис</b><span>16 лет, светлые волосы, ярко-карие глаза и ангельские крылья. Принадлежит к отдельной расе. Ищет Избранного, который спасёт мир.</span></div></li>
+      <li><img src="alvah.jpg" alt="Визуальный образ Альваха" loading="lazy"><div><b>Альвах</b><span>28 лет, чёрные волосы до плеч, зелёные глаза и фирменная ухмылка.</span></div></li>
+      <li><img src="fanes.jpg" alt="Визуальный образ Фанеса" loading="lazy"><div><b>Фанес</b><span>Первое божество, рождённое из пустоты. Светлый человеческий облик и большие крылья.</span></div></li>
+      <li><img src="eva.jpg" alt="Визуальный образ Евы" loading="lazy"><div><b>Ева</b><span>Около 27 лет, длинные бордовые волосы, ало-карие глаза. В дальнейшем становится возлюбленной Лориана.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <p>Напишите мне, если хотите обсудить проект или познакомиться.</p>
+    <form id="form" novalidate>
+      <label for="name">Имя
+        <input id="name" name="name" type="text" autocomplete="name">
+        <span class="err" id="e-name"></span>
+      </label>
+      <label for="email">Email
+        <input id="email" name="email" type="email" autocomplete="email">
+        <span class="err" id="e-email"></span>
+      </label>
+      <label for="msg">Сообщение
+        <textarea id="msg" name="message"></textarea>
+        <span class="err" id="e-msg"></span>
+      </label>
+      <button class="btn" type="submit">Отправить сообщение</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p>© 2026 Ахмерова Виктория Сергеевна</p>
+      <p><a href="tel:+79963226589">+7 (996) 322-65-89</a> · <a href="mailto:kukusik1207@gmail.com">kukusik1207@gmail.com</a></p>
+    </div>
+    <ul class="social">
+      <li><a href="https://github.com/fennec-cell" aria-label="GitHub" target="_blank" rel="noopener"><span aria-hidden="true">GH</span></a></li>
+      <li><a href="https://t.me/" aria-label="Telegram" target="_blank" rel="noopener"><span aria-hidden="true">TG</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+var form=document.getElementById('form');
+form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var ok=true;
+  var name=document.getElementById('name'),email=document.getElementById('email'),msg=document.getElementById('msg');
+  function setErr(el,id,text){
+    document.getElementById(id).textContent=text;
+    el.classList.toggle('invalid',!!text);
+    if(text){ok=false;}
+  }
+  setErr(name,'e-name',name.value.trim()?'':'Введите имя');
+  var v=email.value.trim();
+  setErr(email,'e-email',!v?'Введите email':(v.indexOf('@')===-1?'В адресе должен быть символ @':''));
+  setErr(msg,'e-msg',msg.value.trim()?'':'Напишите сообщение');
+  var st=document.getElementById('status');
+  if(!ok){st.textContent='';return;}
+  var body='Имя: '+name.value.trim()+'\nEmail: '+v+'\n\n'+msg.value.trim();
+  st.textContent='Спасибо! Открываю почтовую программу, чтобы отправить письмо.';
+  window.location.href='mailto:kukusik1207@gmail.com?subject='+encodeURIComponent('Сообщение с сайта-визитки')+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
