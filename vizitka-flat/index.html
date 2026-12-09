@@ -63,9 +63,6 @@ section h3:first-of-type{margin-top:0}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .gallery figcaption{padding:10px 14px;font-size:.95rem;color:var(--muted)}
 
-/* ВРЕМЕННАЯ подсветка мест, которые нужно заполнить. Перед сдачей удалите класс todo из тегов */
-.todo{background:rgba(255,224,138,.16);outline:1px dashed #ffe08a;color:#ffe9a8;border-radius:3px;padding:0 4px}
-
 form{display:grid;gap:16px;max-width:520px}
 label{display:grid;gap:6px;font-weight:600}
 input,textarea{font:inherit;padding:12px 14px;border-radius:8px;border:2px solid #3a3380;background:var(--void);color:var(--light)}
@@ -81,7 +78,6 @@ footer{padding:36px 0;border-top:1px solid #2b2560;font-size:.95rem}
 .social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--violet);text-decoration:none}
 .social a:hover{background:var(--violet)}
 .social span{font-size:.8rem;font-weight:700;color:var(--light)}
-
 
 .banner{margin:0 0 28px;border-radius:12px;overflow:hidden;background:var(--deep)}
 .banner img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 40%}
@@ -179,17 +175,20 @@ footer{padding:36px 0;border-top:1px solid #2b2560;font-size:.95rem}
     </ul>
     <p class="text">Мой опыт в IT пока небольшой: в 2026 году я прошла курс «Умный код для Python» и знакома с основами языка. Зато у меня есть чёткое понимание, куда развиваться: я хочу углубить знание Python, познакомиться с другими языками программирования и со временем выйти на профессиональный уровень.</p>
 
-    <h3>Достижения и участие в мероприятиях</h3>
+    <h3>Индивидуальные достижения</h3>
     <ul class="achievements">
-      <li><b>Курс «Умный код для Python» (проект «Код будущего»)</b><span>2026 год. Начальный уровень, 145 академических часов, ООО «Цифровое образование». Сертификат № 029-IV-00114.</span></li>
+      <li>
+        <b>Успешное завершение курса «Умный код для Python»</b>
+        <span>В 2026 году я прошла обучение по дополнительной общеобразовательной программе в рамках проекта «Код будущего» (ООО «Цифровое образование»). Курс начального уровня объёмом 145 академических часов позволил мне освоить базовые принципы программирования на Python. По итогам обучения получен сертификат № 029-IV-00114.</span>
+      </li>
     </ul>
-    <p class="text">Это только начало моего пути в IT. В ближайшее время планирую участвовать в олимпиадах, хакатонах и конкурсах по программированию и искусственному интеллекту, а также проходить новые профильные курсы.</p>
+    <p class="text">На этом моё знакомство с IT только начинается. В ближайших планах — участие в профильных олимпиадах, хакатонах и конкурсах, а также углубление знаний в области искусственного интеллекта и анализа данных.</p>
 
     <h3>Проекты и события</h3>
     <ul class="gallery">
       <li><figure><img src="certificate.jpg" alt="Сертификат о прохождении курса «Умный код для Python»" loading="lazy"><figcaption>Сертификат курса «Умный код для Python», 2026</figcaption></figure></li>
       <li><figure><img src="event.jpg" alt="Групповое фото участников студенческого мероприятия" loading="lazy"><figcaption>Студенческое мероприятие в ГУАП</figcaption></figure></li>
-      <li><figure><img src="project3.svg" alt="Место для ещё одного фото" loading="lazy"><figcaption><span class="todo">[Подпись: что на фото]</span></figcaption></figure></li>
+      <li><figure><img src="my-photo.jpg" alt="Фото Виктории на фоне фонтана" loading="lazy"><figcaption>Прогулка по городу</figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -245,10 +244,13 @@ footer{padding:36px 0;border-top:1px solid #2b2560;font-size:.95rem}
       <p>© 2026 Ахмерова Виктория Сергеевна</p>
       <p><a href="tel:+79963226589">+7 (996) 322-65-89</a> · <a href="mailto:kukusik1207@gmail.com">kukusik1207@gmail.com</a></p>
     </div>
-    <ul class="social">
-      <li><a href="https://github.com/fennec-cell" aria-label="GitHub" target="_blank" rel="noopener"><span aria-hidden="true">GH</span></a></li>
-      <li><a href="https://t.me/" aria-label="Telegram" target="_blank" rel="noopener"><span aria-hidden="true">TG</span></a></li>
-    </ul>
+    <div style="display:flex; align-items:center; gap:20px;">
+      <img src="qr-code.png" alt="QR-код для перехода на сайт" width="80" height="80" style="border-radius:8px; background:#fff; padding:4px;">
+      <ul class="social">
+        <li><a href="https://github.com/fennec-cell" aria-label="GitHub" target="_blank" rel="noopener"><span aria-hidden="true">GH</span></a></li>
+        <li><a href="https://t.me/fennec_fr" aria-label="Telegram" target="_blank" rel="noopener"><span aria-hidden="true">TG</span></a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
